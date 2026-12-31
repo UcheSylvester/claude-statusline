@@ -16,6 +16,8 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    env:
+      STATUSLINE_CONTEXT_WARN: "0" # tests must ignore personal settings
     steps:
       - uses: actions/checkout@v7
       - name: Make sure jq is installed

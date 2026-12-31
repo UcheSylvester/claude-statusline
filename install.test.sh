@@ -2,18 +2,7 @@
 # Tests for install.sh. Run: bash install.test.sh
 # Every test uses a temporary home folder, never your real one.
 repo="$(cd "$(dirname "$0")" && pwd)"
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-unset CLAUDE_CONFIG_DIR
-
-passed=0 failed=0
-check() { # name, expected, actual
-  if [ "$2" = "$3" ]; then
-    passed=$((passed + 1)); echo "ok   $1"
-  else
-    failed=$((failed + 1)); printf 'FAIL %s\n  expected: %q\n  actual:   %q\n' "$1" "$2" "$3"
-  fi
-}
+. "$repo/test-helper.sh"
 
 count=0
 new_home() { # starts a test with an empty home folder that has a space in its name
@@ -106,5 +95,4 @@ refuses "stops when the download is not our script" "download"
 new_home; rm "$site/statusline.sh"
 refuses "stops when the download fails" "download"
 
-echo "$passed passed, $failed failed"
-[ "$failed" -eq 0 ]
+finish

@@ -1,22 +1,9 @@
 #!/bin/bash
 # Tests for statusline.sh. Run: bash statusline.test.sh
 script="$(cd "$(dirname "$0")" && pwd)/statusline.sh"
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 TZ=UTC
-# Ignore any levels set by the person running the tests.
-unset STATUSLINE_CONTEXT_WARN STATUSLINE_CONTEXT_CRITICAL STATUSLINE_LIMIT_WARN STATUSLINE_LIMIT_CRITICAL
+. "$(dirname "$0")/test-helper.sh"
 
 GREEN=$'\033[32m' YELLOW=$'\033[33m' BOLD_RED=$'\033[1;31m' RESET=$'\033[0m'
-passed=0 failed=0
-
-check() { # name, expected, actual
-  if [ "$2" = "$3" ]; then
-    passed=$((passed + 1)); echo "ok   $1"
-  else
-    failed=$((failed + 1)); printf 'FAIL %s\n  expected: %q\n  actual:   %q\n' "$1" "$2" "$3"
-  fi
-}
 
 plain="$tmp/plain folder"
 repo="$tmp/local-repo"
@@ -129,5 +116,4 @@ limit_level "custom limit critical: at"    STATUSLINE_LIMIT_CRITICAL 90 90 "${BO
 echo '{}' | "$script" >/dev/null 2>&1
 check "empty input still exits 0" 0 $?
 
-echo "$passed passed, $failed failed"
-[ "$failed" -eq 0 ]
+finish
