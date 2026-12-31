@@ -99,7 +99,7 @@ check "cost rounds to cents" "$row1 | session cost ~\$1.24$five_row" "$(run "$(f
 check "missing cost shows zero" "$row1 | session cost ~\$0.00$five_row" "$(run "$(five 100) | del(.cost)")"
 
 echo '{}' | "$script" >/dev/null 2>&1
-check "empty input still exits 0" 1 $?
+check "empty input still exits 0" 0 $?
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
