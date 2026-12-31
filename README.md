@@ -18,6 +18,12 @@ macOS or Linux (tested on Ubuntu), Git and [jq](https://jqlang.org). Windows is 
 ## Install
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/UcheSylvester/claude-statusline/main/install.sh | bash
+```
+
+If you'd rather read the code first, clone the repo and run the installer from there:
+
+```bash
 git clone https://github.com/UcheSylvester/claude-statusline.git
 cd claude-statusline
 ./install.sh
@@ -27,10 +33,7 @@ The installer copies `statusline.sh` to `~/.claude` and turns it on in `~/.claud
 
 ### Update
 
-```bash
-git pull
-./install.sh
-```
+Run the same `curl` command again. From a clone, run `git pull` and then `./install.sh`.
 
 If you edited `~/.claude/statusline.sh`, your version is saved next to it as a backup first.
 
@@ -72,5 +75,5 @@ To run them on Linux from a Mac, using Docker:
 
 ```bash
 docker run --rm -v "$PWD":/app:ro -w /app ubuntu:24.04 bash -c \
-  'apt-get update -qq && apt-get install -y -qq git jq >/dev/null && bash statusline.test.sh && bash install.test.sh'
+  'apt-get update -qq && apt-get install -y -qq git jq curl >/dev/null && bash statusline.test.sh && bash install.test.sh'
 ```

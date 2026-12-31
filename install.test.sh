@@ -86,5 +86,25 @@ refuses "stops when another status line is set" "another status line"
 new_home; echo 'echo mine' >"$claude/statusline.sh"
 refuses "stops when someone else's statusline.sh exists" "different statusline.sh"
 
+# --- Installing without a clone: curl ... | bash
+site="$tmp/site"; mkdir "$site"; cp "$repo/statusline.sh" "$site/"
+empty_folder="$tmp/empty"; mkdir "$empty_folder"
+piped() { # reads the installer from standard input, as "curl ... | bash" does
+  (cd "$empty_folder" && HOME="$home" STATUSLINE_URL="file://$site" bash 2>&1)
+}
+install() { piped <"$repo/install.sh"; }
+
+new_home; install >/dev/null
+check "piped install downloads the script" same "$(same_script)"
+check "piped install turns it on" "$our_setting" "$(setting .statusLine)"
+
+new_home; sed '$d' "$repo/install.sh" | piped >/dev/null
+check "a cut-off installer changes nothing" "" "$(ls "$claude")"
+
+new_home; echo '<html>Please sign in</html>' >"$site/statusline.sh"
+refuses "stops when the download is not our script" "download"
+new_home; rm "$site/statusline.sh"
+refuses "stops when the download fails" "download"
+
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
