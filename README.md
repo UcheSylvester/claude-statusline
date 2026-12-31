@@ -61,19 +61,9 @@ The defaults work without any setup. To change one, add it to the `env` block of
 - Keep yellow lower than red, or yellow never shows.
 - If you remove a setting, restart Claude Code to go back to the default.
 
-## Tests
+## Contributing
 
-```bash
-bash statusline.test.sh
-bash install.test.sh
-```
-
-To run them on Linux from a Mac, using Docker:
-
-```bash
-docker run --rm -v "$PWD":/app:ro -w /app ubuntu:24.04 bash -c \
-  'apt-get update -qq && apt-get install -y -qq git jq curl >/dev/null && bash statusline.test.sh && bash install.test.sh'
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
