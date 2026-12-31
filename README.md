@@ -2,10 +2,7 @@
 
 A status line for Claude Code that shows the model, effort, repo, branch, context used and usage limits.
 
-```
-Opus 5.6 (high effort) | my-app | feat/login | ctx 32% (58k tokens)
-5-hour limit: 41% used, resets 3:45 PM | weekly limit: 18% used, resets Mon 9:00 AM
-```
+![The status line: model and effort, repo, branch and context used, with the 5-hour and weekly limits below](screenshot.png)
 
 - **Context:** green, then yellow from 50% and red from 70%.
 - **Usage limits:** yellow from 75% and red from 95%. Hidden until Claude Code sends them.
