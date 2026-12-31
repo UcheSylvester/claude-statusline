@@ -13,7 +13,7 @@ Opus 5.6 (high effort) | my-app | feat/login | ctx 32% (58k tokens)
 
 ## Requirements
 
-macOS, Git and [jq](https://jqlang.org). Linux and Windows are not supported yet.
+macOS or Linux (tested on Ubuntu), Git and [jq](https://jqlang.org). Windows is not supported yet.
 
 ## Install
 
@@ -36,4 +36,11 @@ To change when the colors appear, edit the numbers at the top of `statusline.sh`
 
 ```bash
 bash statusline.test.sh
+```
+
+To run them on Linux from a Mac, using Docker:
+
+```bash
+docker run --rm -v "$PWD":/app:ro -w /app ubuntu:24.04 bash -c \
+  'apt-get update -qq && apt-get install -y -qq git jq >/dev/null && bash statusline.test.sh'
 ```

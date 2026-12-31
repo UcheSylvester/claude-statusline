@@ -11,13 +11,18 @@ CRITICAL_AT=70
 LIMIT_WARN_AT=75
 LIMIT_CRITICAL_AT=95
 
+format_time() { # epoch seconds, time format
+  date -r "$1" "$2" 2>/dev/null || # macOS
+    date -d "@$1" "$2"             # Linux
+}
+
 limit_text() { # label, % used, reset time (epoch seconds), time format
   [ -n "$2" ] || return
   local color="" resets=""
   if   (( $2 >= LIMIT_CRITICAL_AT )); then color=$BOLD_RED
   elif (( $2 >= LIMIT_WARN_AT ));     then color=$YELLOW
   fi
-  [ -z "$3" ] || resets=", resets $(/bin/date -r "$3" "$4")"
+  [ -z "$3" ] || resets=", resets $(format_time "$3" "$4")"
   printf '%s%s: %s%% used%s%s' "$color" "$1" "$2" "$resets" "${color:+$RESET}"
 }
 
