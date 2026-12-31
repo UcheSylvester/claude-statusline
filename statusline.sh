@@ -1,5 +1,6 @@
 #!/bin/bash
 # Claude Code status line
+# https://github.com/UcheSylvester/claude-statusline (install.sh looks for this line)
 # Row 1: model (effort) | repo | branch | context used | session cost (only once a usage limit is used up)
 # Row 2: 5-hour and weekly usage limits, when Claude Code sends them
 # Tests: bash statusline.test.sh

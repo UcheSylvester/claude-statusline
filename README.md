@@ -17,18 +17,27 @@ macOS or Linux (tested on Ubuntu), Git and [jq](https://jqlang.org). Windows is 
 
 ## Install
 
-1. If you already have a `~/.claude/statusline.sh`, back it up first. Then copy the script:
+```bash
+git clone https://github.com/UcheSylvester/claude-statusline.git
+cd claude-statusline
+./install.sh
+```
 
-   ```bash
-   cp statusline.sh ~/.claude/statusline.sh
-   chmod +x ~/.claude/statusline.sh
-   ```
+The installer copies `statusline.sh` to `~/.claude` and turns it on in `~/.claude/settings.json`, after making a backup of your settings. If you already have a different status line, it stops and changes nothing.
 
-2. Add this to `~/.claude/settings.json`:
+### Update
 
-   ```json
-   "statusLine": { "type": "command", "command": "~/.claude/statusline.sh" }
-   ```
+```bash
+git pull
+./install.sh
+```
+
+If you edited `~/.claude/statusline.sh`, your version is saved next to it as a backup first.
+
+### Uninstall
+
+1. Remove the `statusLine` block from `~/.claude/settings.json`.
+2. Delete `~/.claude/statusline.sh`.
 
 ## Change the warning levels
 
@@ -56,11 +65,12 @@ The defaults work without any setup. To change one, add it to the `env` block of
 
 ```bash
 bash statusline.test.sh
+bash install.test.sh
 ```
 
 To run them on Linux from a Mac, using Docker:
 
 ```bash
 docker run --rm -v "$PWD":/app:ro -w /app ubuntu:24.04 bash -c \
-  'apt-get update -qq && apt-get install -y -qq git jq >/dev/null && bash statusline.test.sh'
+  'apt-get update -qq && apt-get install -y -qq git jq >/dev/null && bash statusline.test.sh && bash install.test.sh'
 ```
