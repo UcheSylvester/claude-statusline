@@ -100,6 +100,8 @@ context_level "custom context critical: below" STATUSLINE_CONTEXT_CRITICAL 60  5
 context_level "custom context critical: at"    STATUSLINE_CONTEXT_CRITICAL 60  60  "${BOLD_RED}ctx 60% $red_ctx"
 context_level "level 0 is allowed"             STATUSLINE_CONTEXT_WARN     0   0   "${YELLOW}ctx 0% $yellow_ctx"
 context_level "level 100 is allowed"           STATUSLINE_CONTEXT_CRITICAL 100 99  "${YELLOW}ctx 99% $yellow_ctx"
+context_level "yellow above red: no early warning" STATUSLINE_CONTEXT_WARN 90 60 "${GREEN}ctx 60% (58k tokens)"
+context_level "yellow above red: red still shows"  STATUSLINE_CONTEXT_WARN 90 70 "${BOLD_RED}ctx 70% $red_ctx"
 for bad in abc 150 -5 40.5 050 ""; do
   context_level "invalid level '$bad' uses the default: below" STATUSLINE_CONTEXT_WARN "$bad" 49 "${GREEN}ctx 49% (58k tokens)"
   context_level "invalid level '$bad' uses the default: at"    STATUSLINE_CONTEXT_WARN "$bad" 50 "${YELLOW}ctx 50% $yellow_ctx"
