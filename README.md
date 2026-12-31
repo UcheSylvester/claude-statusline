@@ -77,3 +77,7 @@ To run them on Linux from a Mac, using Docker:
 docker run --rm -v "$PWD":/app:ro -w /app ubuntu:24.04 bash -c \
   'apt-get update -qq && apt-get install -y -qq git jq curl >/dev/null && bash statusline.test.sh && bash install.test.sh'
 ```
+
+## License
+
+[MIT](LICENSE)
