@@ -6,10 +6,16 @@
 export LC_ALL=C # so costs and times always use the same format
 
 GREEN=$'\033[32m' YELLOW=$'\033[33m' BOLD_RED=$'\033[1;31m' RESET=$'\033[0m'
-WARN_AT=50
-CRITICAL_AT=70
-LIMIT_WARN_AT=75
-LIMIT_CRITICAL_AT=95
+
+threshold() { # custom value, default; anything but a whole number from 0 to 100 uses the default
+  if [[ $1 =~ ^([0-9]|[1-9][0-9]|100)$ ]]; then echo "$1"; else echo "$2"; fi
+}
+
+# Set these in the "env" block of ~/.claude/settings.json to change them.
+WARN_AT=$(threshold "$STATUSLINE_CONTEXT_WARN" 50)
+CRITICAL_AT=$(threshold "$STATUSLINE_CONTEXT_CRITICAL" 70)
+LIMIT_WARN_AT=$(threshold "$STATUSLINE_LIMIT_WARN" 75)
+LIMIT_CRITICAL_AT=$(threshold "$STATUSLINE_LIMIT_CRITICAL" 95)
 
 format_time() { # epoch seconds, time format
   date -r "$1" "$2" 2>/dev/null || # macOS

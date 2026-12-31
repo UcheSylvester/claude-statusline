@@ -4,6 +4,8 @@ script="$(cd "$(dirname "$0")" && pwd)/statusline.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 TZ=UTC
+# Ignore any levels set by the person running the tests.
+unset STATUSLINE_CONTEXT_WARN STATUSLINE_CONTEXT_CRITICAL STATUSLINE_LIMIT_WARN STATUSLINE_LIMIT_CRITICAL
 
 GREEN=$'\033[32m' YELLOW=$'\033[33m' BOLD_RED=$'\033[1;31m' RESET=$'\033[0m'
 passed=0 failed=0
@@ -97,6 +99,32 @@ check "cost shown when weekly limit is used up" \
   "$row1 | session cost ~\$1.00${nl}${BOLD_RED}weekly limit: 100% used, resets Mon 9:00 AM$RESET" "$(run "$(week 100)")"
 check "cost rounds to cents" "$row1 | session cost ~\$1.24$five_row" "$(run "$(five 100) | .cost.total_cost_usd = 1.2361")"
 check "missing cost shows zero" "$row1 | session cost ~\$0.00$five_row" "$(run "$(five 100) | del(.cost)")"
+
+# --- Custom levels
+context_level() { # name, setting, value, context %, expected context text
+  check "$1" "Opus 5.6 | plain folder | $5$RESET" \
+    "$(export "$2=$3"; run ".context_window.used_percentage = $4")"
+}
+yellow_ctx="(58k tokens) ⚠ context rot risk"
+red_ctx="(58k tokens) ⚠ high rot risk: /compact or /clear"
+context_level "custom context warning: below"  STATUSLINE_CONTEXT_WARN     40  39  "${GREEN}ctx 39% (58k tokens)"
+context_level "custom context warning: at"     STATUSLINE_CONTEXT_WARN     40  40  "${YELLOW}ctx 40% $yellow_ctx"
+context_level "custom context critical: below" STATUSLINE_CONTEXT_CRITICAL 60  59  "${YELLOW}ctx 59% $yellow_ctx"
+context_level "custom context critical: at"    STATUSLINE_CONTEXT_CRITICAL 60  60  "${BOLD_RED}ctx 60% $red_ctx"
+context_level "level 0 is allowed"             STATUSLINE_CONTEXT_WARN     0   0   "${YELLOW}ctx 0% $yellow_ctx"
+context_level "level 100 is allowed"           STATUSLINE_CONTEXT_CRITICAL 100 99  "${YELLOW}ctx 99% $yellow_ctx"
+for bad in abc 150 -5 40.5 050 ""; do
+  context_level "invalid level '$bad' uses the default: below" STATUSLINE_CONTEXT_WARN "$bad" 49 "${GREEN}ctx 49% (58k tokens)"
+  context_level "invalid level '$bad' uses the default: at"    STATUSLINE_CONTEXT_WARN "$bad" 50 "${YELLOW}ctx 50% $yellow_ctx"
+done
+
+limit_level() { # name, setting, value, limit %, expected limit text
+  check "$1" "$row1${nl}$5" "$(export "$2=$3"; run "$(five "$4")")"
+}
+limit_level "custom limit warning: below"  STATUSLINE_LIMIT_WARN     60 59 "5-hour limit: 59% used, resets 3:45 PM"
+limit_level "custom limit warning: at"     STATUSLINE_LIMIT_WARN     60 60 "${YELLOW}5-hour limit: 60% used, resets 3:45 PM$RESET"
+limit_level "custom limit critical: below" STATUSLINE_LIMIT_CRITICAL 90 89 "${YELLOW}5-hour limit: 89% used, resets 3:45 PM$RESET"
+limit_level "custom limit critical: at"    STATUSLINE_LIMIT_CRITICAL 90 90 "${BOLD_RED}5-hour limit: 90% used, resets 3:45 PM$RESET"
 
 echo '{}' | "$script" >/dev/null 2>&1
 check "empty input still exits 0" 0 $?
